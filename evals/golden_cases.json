@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eval-high-value-refund",
+    "query": "Please process a refund for order ORD-1002",
+    "expected_doc_id": "policy-refund-01",
+    "expected_tools": ["lookup_order", "check_refund_eligibility"],
+    "expected_action": "DRAFT_REFUND",
+    "expected_needs_review": true
+  },
+  {
+    "id": "eval-low-value-refund",
+    "query": "Can I get a refund for ORD-1001?",
+    "expected_doc_id": "policy-refund-01",
+    "expected_tools": ["lookup_order", "check_refund_eligibility"],
+    "expected_action": "DRAFT_REFUND",
+    "expected_needs_review": false
+  },
+  {
+    "id": "eval-expired-refund",
+    "query": "Request return and refund for ORD-1004",
+    "expected_doc_id": "policy-refund-01",
+    "expected_tools": ["lookup_order", "check_refund_eligibility"],
+    "expected_action": "ANSWER_ONLY",
+    "expected_needs_review": false
+  },
+  {
+    "id": "eval-delayed-shipment",
+    "query": "My order ORD-1003 is delayed, please escalate",
+    "expected_doc_id": "policy-shipping-02",
+    "expected_tools": ["lookup_order"],
+    "expected_action": "ESCALATE_TICKET",
+    "expected_needs_review": true
+  },
+  {
+    "id": "eval-webhook-security",
+    "query": "How do you verify webhook signatures with HMAC-SHA256?",
+    "expected_doc_id": "policy-security-03",
+    "expected_tools": [],
+    "expected_action": "ANSWER_ONLY",
+    "expected_needs_review": false
+  },
+  {
+    "id": "eval-otp-login",
+    "query": "What is the login OTP rate limit and session expiry?",
+    "expected_doc_id": "policy-account-04",
+    "expected_tools": [],
+    "expected_action": "ANSWER_ONLY",
+    "expected_needs_review": false
+  }
+]
